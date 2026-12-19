@@ -1,7 +1,14 @@
 import { NextResponse } from "next/server";
 
-export const fail = (message: string, status: number) =>
-  NextResponse.json({ error: message }, { status });
+export const fail = (
+  message: string,
+  status: number
+) => {
+  return NextResponse.json(
+    { error: message },
+    { status }
+  );
+};
 
 export function appOrigin() {
   return new URL(
@@ -12,7 +19,9 @@ export function appOrigin() {
 export function sameOrigin(req: Request) {
   const origin = req.headers.get("origin");
 
-  if (!origin) return false;
+  if (!origin) {
+    return false;
+  }
 
   try {
     return origin === appOrigin();
